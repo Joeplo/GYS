@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cek Status Pendaftaran</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Gradient dasar */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1e3a5f 0%, #4a2d5f 50%, #6b3d3d 100%);
+      z-index: -2;
+    }
+
+    /* Background image */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('assets/bg-mountain.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.5;
+      z-index: -1;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    .login-box {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      padding: 50px 40px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+
+    .login-box h4 {
+      color: #1e3a5f;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 30px;
+      margin-top: 10px;
+    }
+
+    .logo-container img {
+      width: 180px; /* diperbesar dari 130px */
+      height: auto;
+      border-radius: 18px;
+      filter: brightness(0.98);
+      transition: transform 0.3s ease;
+    }
+
+    .logo-container img:hover {
+      transform: scale(1.05);
+    }
+
+    .description {
+      color: #4a5568;
+      font-size: 15px;
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 500;
+    }
+
+    .alert {
+      background: rgba(220, 53, 69, 0.15);
+      border: 1px solid rgba(220, 53, 69, 0.3);
+      color: #dc3545;
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+    }
+
+    .form-label {
+      color: #1e3a5f;
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .form-control {
+      background: rgba(30, 58, 95, 0.05);
+      border: 2px solid rgba(30, 58, 95, 0.2);
+      border-radius: 10px;
+      color: #1e3a5f;
+      padding: 12px 15px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      background: rgba(30, 58, 95, 0.08);
+      border-color: #1e3a5f;
+      box-shadow: 0 0 0 0.25rem rgba(30, 58, 95, 0.1);
+      outline: none;
+    }
+
+    .input-group-text {
+      background: rgba(30, 58, 95, 0.05);
+      border: 2px solid rgba(30, 58, 95, 0.2);
+      border-left: none;
+      color: #1e3a5f;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .input-group .form-control {
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+      border: none;
+      color: #ffffff;
+      padding: 14px 30px;
+      font-weight: 700;
+      font-size: 16px;
+      border-radius: 10px;
+      margin-top: 25px;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(30, 58, 95, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #2c5282 0%, #1e3a5f 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(30, 58, 95, 0.4);
+    }
+
+    @media (max-width: 576px) {
+      .login-box {
+        padding: 40px 30px;
+      }
+
+      .login-box h4 {
+        font-size: 26px;
+      }
+
+      .logo-container img {
+        width: 130px; /* responsif di layar kecil */
+      }
+    }
+  </style>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <script src="assets/js/firebase-init.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="hamburger-menu" id="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="brand">
+        <img alt="Logo Yayasan" src="assets/logo-lamansia.png"/>
+        <div class="title">Yayasan <span>Langkah Emas</span> Indonesia</div>
+      </div>
+      <nav class="menu">
+        <a href="index.html">Home</a>
+        <a href="index.html#visi">Visi &amp; Misi</a>
+        <a href="index.html#program">Program Kami</a>
+        <a href="validasi_status.html">Cek Status</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="login-container">
+      <div class="login-box">
+        <h4>Cek Status</h4>
+
+        <div class="logo-container">
+          <img src="assets/logo-igys.png" alt="Logo IGYS">
+        </div>
+
+        <p class="description">🔍 Cek Langkahmu Menuju Delegasi IGYS!</p>
+
+        
+        <form id="status-form">
+          <div class="mb-3 text-start">
+            <label for="no_pendaftaran" class="form-label">Nomor Pendaftaran</label>
+            <div class="input-group">
+              <input type="text" class="form-control" id="no_pendaftaran" name="no_pendaftaran" placeholder="Masukkan nomor pendaftaran" required>
+              <span class="input-group-text" id="status-icon"><i class="bi bi-person-fill-lock"></i></span>
+            </div>
+          </div>
+
+          <div class="mb-3 text-start">
+            <label for="tgl_lahir" class="form-label">Tanggal Lahir</label>
+            <input type="date" class="form-control" id="tgl_lahir" name="tgl_lahir" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">Cari Status</button>
+        </form>
+        <div id="status-result" class="mt-4"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/validasi_status.js"></script>
+
+  <footer>
+    <div class="footer-in">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/logo-lamansia.png" alt="logo" style="height:32px"> 
+          <strong style="color:var(--paper); font-size: 16px;">Yayasan Langkah Emas Indonesia</strong>
+        </div>
+        <div class="footer-contact-info small">
+          <p>
+            <strong style="color: var(--gold);">Alamat:</strong><br>
+            Jl. H. Marjuki no 15 Rt.10 Rw. 05, Kedoya Selatan, Kebon Jeruk, Jakarta Barat
+          </p>
+          <p>
+            <strong style="color: var(--gold);">Kontak:</strong><br>
+            Telp: 0813-2091-799<br>
+            Email: igyslamansia@gmail.com
+          </p>
+        </div>
+        <div class="social-links">
+          <a href="mailto:igyslamansia@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+          <a href="https://www.instagram.com/igysofficial.id/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@igysofficial.id" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://drive.google.com/file/d/1XhFN_9BF3Sf3MKr3VbWWKSSjc87mGMVh/view?usp=sharing" target="_blank" title="Akta Notaris"><i class="fa-solid fa-file-alt"></i></a>
+        </div>
+      </div>
+      <div>
+        <strong style="color:var(--gold); font-size:16px;">Navigasi Cepat</strong>
+        <div class="small">
+          <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+          <a href="event.html"><i class="fa-solid fa-calendar"></i> Semua Event</a>
+          <a href="validasi_status.html"><i class="fa-solid fa-magnifying-glass"></i> Cek Status</a>
+        </div>
+      </div>
+      <div>
+        <strong style="color:var(--gold); font-size:16px;">Tentang Kami</strong>
+        <div class="small">
+          <a href="about.html"><i class="fa-solid fa-info-circle"></i> Visi & Misi</a>
+          <a href="terms.html"><i class="fa-solid fa-file-contract"></i> Syarat & Ketentuan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

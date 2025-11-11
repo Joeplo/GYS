@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Syarat & Ketentuan - Yayasan Langkah Emas Indonesia</title>
+  <meta name="description" content="Syarat dan Ketentuan penggunaan layanan Yayasan Langkah Emas Indonesia.">
+  <meta name="keywords" content="Syarat, Ketentuan, Yayasan, Langkah Emas, Indonesia">
+  <meta name="author" content="Yayasan Langkah Emas Indonesia">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/lamansia.png">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .main-content {
+      padding: 40px 20px;
+      max-width: 960px;
+      margin: 0 auto;
+      line-height: 1.6;
+      color: #333;
+    }
+    .main-content h1 {
+      font-size: 2.5em;
+      color: #053F5C;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .main-content h2 {
+      font-size: 1.8em;
+      color: #00537A;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+    .main-content p {
+      margin-bottom: 15px;
+    }
+    .main-content ol {
+      list-style-type: decimal;
+      margin-left: 20px;
+      margin-bottom: 15px;
+    }
+    .main-content ol li {
+      margin-bottom: 10px;
+    }
+  </style>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <script src="assets/js/firebase-init.js"></script>
+
+<body>
+  <!-- Overlay -->
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+
+  <!-- HEADER / NAVBAR -->
+  <header>
+    <div class="container nav">
+      <div class="hamburger-menu" id="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="brand">
+        <img alt="Logo Yayasan" src="assets/logo-lamansia.png"/>
+        <div class="title">Yayasan <span>Langkah Emas</span> Indonesia</div>
+      </div>
+      <nav class="menu">
+        <a href="index.html">Home</a>
+        <a href="#visi">Visi &amp; Misi</a>
+        <a href="#program">Program Kami</a>
+        <a href="validasi_status.html">Cek Status</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <nav class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-header">
+      <div class="brand">
+        <img alt="Logo Yayasan" src="assets/logo-lamansia.png"/>
+      </div>
+      <button id="close-btn" aria-label="Tutup Menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <a href="index.html">Home</a>
+    <a href="#visi">Visi &amp; Misi</a>
+    <a href="#program">Program Kami</a>
+    <a href="validasi_status.html">Cek Status</a>
+
+    <a aria-label="Hubungi Kami" class="wa-mobile" href="https://wa.me/6287779561341?text=Saya%20tertarik%20dengan%20event%20ini">
+      <i class="fab fa-whatsapp"></i> <span>Hubungi via WhatsApp</span>
+    </a>
+  </nav>
+
+  <div class="main-content">
+    <h1>Syarat & Ketentuan</h1>
+    <p>
+      Selamat datang di situs web Yayasan Langkah Emas Indonesia. Dengan mengakses dan menggunakan
+      situs web ini, Anda dianggap telah membaca, memahami, dan menyetujui semua syarat dan ketentuan
+      yang berlaku. Jika Anda tidak setuju dengan bagian mana pun dari syarat dan ketentuan ini,
+      mohon untuk tidak menggunakan situs web kami.
+    </p>
+
+    <h2>1. Penggunaan Situs Web</h2>
+    <ol>
+      <li>Situs web ini disediakan untuk tujuan informasi umum mengenai Yayasan Langkah Emas Indonesia
+        dan program-programnya.</li>
+      <li>Anda setuju untuk menggunakan situs web ini hanya untuk tujuan yang sah dan tidak melanggar
+        hukum atau hak pihak ketiga.</li>
+      <li>Kami berhak untuk mengubah, menangguhkan, atau menghentikan aspek apa pun dari situs web
+        kapan saja, termasuk ketersediaan fitur, database, atau konten.</li>
+    </ol>
+
+    <h2>2. Hak Kekayaan Intelektual</h2>
+    <ol>
+      <li>Semua konten yang ada di situs web ini, termasuk teks, grafis, logo, ikon, gambar, klip audio,
+        unduhan digital, kompilasi data, dan perangkat lunak, adalah milik Yayasan Langkah Emas Indonesia
+        atau penyedia kontennya dan dilindungi oleh undang-undang hak cipta internasional.</li>
+      <li>Anda tidak diizinkan untuk mereproduksi, menduplikasi, menyalin, menjual, menjual kembali,
+        mengunjungi, atau mengeksploitasi untuk tujuan komersial apa pun tanpa persetujuan tertulis
+        dari Yayasan Langkah Emas Indonesia.</li>
+    </ol>
+
+    <h2>3. Batasan Tanggung Jawab</h2>
+    <ol>
+      <li>Informasi di situs web ini disediakan "sebagaimana adanya" tanpa jaminan apa pun, baik tersurat
+        maupun tersirat.</li>
+      <li>Yayasan Langkah Emas Indonesia tidak bertanggung jawab atas kerugian atau kerusakan apa pun
+        yang timbul dari penggunaan atau ketidakmampuan untuk menggunakan situs web ini.</li>
+    </ol>
+
+    <h2>4. Perubahan Syarat & Ketentuan</h2>
+    <p>
+      Kami berhak untuk merevisi syarat dan ketentuan ini kapan saja tanpa pemberitahuan sebelumnya.
+      Dengan menggunakan situs web ini, Anda setuju untuk terikat oleh versi syarat dan ketentuan
+      yang berlaku saat ini.
+    </p>
+
+    <h2>5. Hukum yang Mengatur</h2>
+    <p>
+      Syarat dan ketentuan ini diatur dan ditafsirkan sesuai dengan hukum Republik Indonesia.
+      Setiap perselisihan yang timbul sehubungan dengan syarat dan ketentuan ini akan diselesaikan
+      melalui pengadilan yang berwenang di Indonesia.
+    </p>
+  </div>
+
+  <footer>
+    <div class="footer-in">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/logo-lamansia.png" alt="logo" style="height:32px"> 
+          <strong style="color:var(--paper); font-size: 16px;">Yayasan Langkah Emas Indonesia</strong>
+        </div>
+        <div class="footer-contact-info small">
+          <p>
+            <strong style="color: var(--gold);">Alamat:</strong><br>
+            Jl. H. Marjuki no 15 Rt.10 Rw. 05, Kedoya Selatan, Kebon Jeruk, Jakarta Barat
+          </p>
+          <p>
+            <strong style="color: var(--gold);">Kontak:</strong><br>
+            Telp: 0813-2091-799<br>
+            Email: igyslamansia@gmail.com
+          </p>
+        </div>
+        <div class="social-links">
+          <a href="mailto:igyslamansia@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+          <a href="https://www.instagram.com/igysofficial.id/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@igysofficial.id" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="https://drive.google.com/file/d/1XhFN_9BF3Sf3MKr3VbWWKSSjc87mGMVh/view?usp=sharing" target="_blank" title="Akta Notaris"><i class="fa-solid fa-file-alt"></i></a>
+        </div>
+      </div>
+      <div>
+        <strong style="color:var(--gold); font-size:16px;">Navigasi Cepat</strong>
+        <div class="small">
+          <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+          <a href="event.html"><i class="fa-solid fa-calendar"></i> Semua Event</a>
+          <a href="validasi_status.html"><i class="fa-solid fa-magnifying-glass"></i> Cek Status</a>
+        </div>
+      </div>
+      <div>
+        <strong style="color:var(--gold); font-size:16px;">Tentang Kami</strong>
+        <div class="small">
+          <a href="about.html"><i class="fa-solid fa-info-circle"></i> Visi & Misi</a>
+          <a href="terms.html"><i class="fa-solid fa-file-contract"></i> Syarat & Ketentuan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

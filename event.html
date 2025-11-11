@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<!-- Mirrored from lamansia.com/event by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 04 Nov 2025 00:25:22 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Event - Yayasan Langkah Emas Indonesia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="assets/js/firebase-init.js"></script>
+    <style>
+        :root {
+            --blue-900: #053F5C;
+            --blue-700: #00537A;
+            --gold: #F7AD19;
+            --paper: #ffffff;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --radius: 16px;
+            --shadow: 0 14px 30px rgba(0, 0, 0, .10);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+        
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, Segoe UI, Arial, sans-serif;
+            background: #f1f5f9;
+            color: var(--ink);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: var(--blue-900);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .12)
+        }
+
+        .nav-wrap {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .brand img {
+            height: 44px;
+            width: auto
+        }
+
+        .brand h1 {
+            font-size: 18px;
+            margin: 0;
+            font-weight: 700
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 18px;
+            font-weight: 600
+        }
+
+        .nav-links a:hover {
+            color: var(--gold)
+        }
+
+        .hamburger-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .mobile-menu-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 70%;
+            max-width: 300px;
+            height: 100%;
+            background: var(--blue-900);
+            z-index: 50;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .mobile-menu-container.open {
+            transform: translateX(0);
+        }
+
+        .mobile-menu-container .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .mobile-menu-container .menu-items {
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mobile-menu-container .menu-items a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu-container .menu-items a:last-child {
+            border-bottom: none;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 40;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .hero {
+            position: relative;
+            background: var(--blue-900);
+            color: #fff;
+            padding: 56px 20px;
+            text-align: center
+        }
+
+        .hero h2 {
+            font-size: 34px;
+            margin: 0 0 12px
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            margin: 0
+        }
+        
+        .main-content {
+            flex-grow: 1;
+        }
+
+        .wrap {
+            max-width: 1280px;
+            margin: 28px auto;
+            padding: 0 20px
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        .event-card {
+            background: var(--paper);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .15);
+        }
+
+        .event-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .event-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .event-content h3 {
+            margin: 0 0 10px;
+            font-size: 24px;
+            color: var(--blue-900);
+        }
+
+        .event-meta {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .event-meta .meta-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .event-meta i {
+            margin-right: 8px;
+            color: var(--blue-700);
+        }
+
+        .status-badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 8px;
+            margin-top: 8px;
+            color: #fff;
+            text-transform: uppercase;
+            align-self: flex-start;
+        }
+        
+        .status-badge.pendaftaran { background-color: #ff8c00; }
+        .status-badge.berlangsung { background-color: #28a745; }
+        .status-badge.selesai { background-color: #dc3545; }
+
+        .event-card p {
+            font-size: 14px;
+            flex-grow: 1;
+            line-height: 1.6;
+            margin-top: 16px;
+            margin-bottom: 0;
+        }
+        
+        .description-link {
+            font-weight: 600;
+            color: var(--blue-700);
+            text-decoration: none;
+            margin-left: 4px;
+        }
+
+        .event-card .btn {
+            border: none;
+            background: var(--gold);
+            color: var(--ink);
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            margin-top: 16px;
+            transition: background 0.3s;
+        }
+
+        .event-card .btn:hover {
+            background: #e7a112;
+        }
+
+        .event-card .btn.disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .no-events, .message {
+            text-align: center;
+            color: var(--muted);
+            margin-top: 50px;
+            font-size: 18px;
+        }
+
+        footer {
+            background: #072e41;
+            color: #cbd5e1;
+            margin-top: 34px;
+        }
+
+        .footer-in {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 22px 20px;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr .8fr;
+            gap: 18px;
+        }
+
+        .footer-in a {
+            color: #e2e8f0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-in a i {
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 12px; /* Jarak antar ikon */
+            margin-top: 12px;
+        }
+        .social-links a {
+            margin: 0;
+            padding: 0;
+            display: inline-flex;
+        }
+
+        .small {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 900px) {
+            .footer-in {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-wrap {
+                flex-direction: row-reverse;
+            }
+
+            .hamburger-btn {
+                display: block;
+            }
+
+            .brand h1 {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="overlay" class="overlay"></div>
+    <div id="mobile-menu" class="mobile-menu-container">
+        <button id="close-btn" class="close-btn"><i class="fas fa-times"></i></button>
+        <div class="menu-items">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="event.html" style="color:var(--gold)"><i class="fa-solid fa-calendar"></i> Event</a>
+            <a href="validasi_status.html"><i class="fa-solid fa-magnifying-glass"></i> Cek Status</a>
+            <a href="about.html"><i class="fa-solid fa-info-circle"></i> Tentang Kami</a>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <div class="nav-wrap">
+            <div class="brand">
+                <img src="assets/logo-lamansia.png" alt="Logo" />
+                <h1>Yayasan Langkah Emas Indonesia</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="event.html" style="color:var(--gold)">Event</a>
+                <a href="validasi_status.html">Cek Status</a>
+                <a href="about.html">Tentang Kami</a>
+            </nav>
+            <button id="hamburger-btn" class="hamburger-btn" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <section class="hero">
+            <h2>Event Kami</h2>
+            <p>Jelajahi berbagai program menarik dari Yayasan Langkah Emas Indonesia.</p>
+        </section>
+
+        <div class="wrap">
+            <div class="event-grid" id="eventListContainer">
+            </div>
+            <p id="message" class="message">Memuat data event...</p>
+        </div>
+    </div>
+
+    <footer>
+    <div class="footer-in">
+        <div>
+            <div class="footer-brand">
+                <img src="assets/logo-lamansia.png" alt="logo" style="height:28px"> 
+                <strong style="color:var(--paper)">Yayasan Langkah Emas Indonesia</strong>
+            </div>
+            <p class="small" style="margin:8px 0 0">
+                Alamat:  Jl. H. Marjuki no 15 Rt.10 Rw. 05 Kedoya Selatan, Kebon Jeruk, Jakarta Barat<br>
+                Telp: 0813-2091-799 · Email: igyslamansia@gmail.com
+            </p>
+             <div class="social-links">
+                <a href="mailto:igyslamansia@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+          <a href="https://www.instagram.com/Globalyouthsummit_id/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@igysofficial.id" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                
+<a href="https://drive.google.com/file/d/1XhFN_9BF3Sf3MKr3VbWWKSSjc87mGMVh/view?usp=sharing" target="_blank" title="Akta Notaris"><i class="fa-solid fa-file-alt"></i></a>            </div>
+        </div>
+        <div>
+            <strong style="color:var(--gold); font-size:16px;">Navigasi Cepat</strong>
+            <div class="small" style="margin-top:10px;display:flex;flex-direction:column;gap:6px">
+                <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="event.html"><i class="fa-solid fa-calendar"></i> Semua Event</a>
+                <a href="validasi_status.html"><i class="fa-solid fa-magnifying-glass"></i> Cek Status Pendaftaran</a>
+            </div>
+        </div>
+        <div>
+            <strong style="color:var(--gold); font-size:16px;">Tentang Kami</strong>
+             <div class="small" style="margin-top:10px;display:flex;flex-direction:column;gap:6px">
+                <a href="about.html"><i class="fa-solid fa-info-circle"></i> Visi &amp; Misi</a>
+                <a href="terms.html"><i class="fa-solid fa-file-contract"></i> Syarat &amp; Ketentuan</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchEvents();
+            initMobileMenu();
+        });
+
+        async function fetchEvents() {
+            const container = document.getElementById('eventListContainer');
+            const message = document.getElementById('message');
+            message.textContent = "Memuat data event...";
+            
+            try {
+                const eventsSnapshot = await db.collection('events').get();
+                const events = eventsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+                if (events.length > 0) {
+                    message.style.display = 'none';
+                    events.forEach(event => {
+                        const eventCard = document.createElement('div');
+                        eventCard.classList.add('event-card');
+
+                        let statusText = event.status;
+                        let statusClass;
+                        
+                        switch (event.status) {
+                            case 'Pendaftaran Dibuka':
+                                statusClass = 'pendaftaran';
+                                break;
+                            case 'Sedang Berlangsung':
+                                statusClass = 'berlangsung';
+                                break;
+                            case 'Selesai':
+                                statusClass = 'selesai';
+                                break;
+                            default:
+                                statusClass = 'pending';
+                                break;
+                        }
+                        
+                        const truncatedDesc = event.description ? event.description.substring(0, 150) : '';
+                        const fullDescLink = `<a href="event_detail.html?id=${event.id}" class="description-link">Baca Selengkapnya</a>`;
+                        
+                        eventCard.innerHTML = `
+                            <img src="${event.thumbnail_url || 'assets/event_default.png'}" alt="${event.event_name}">
+                            <div class="event-content">
+                                <h3>${event.event_name}</h3>
+                                <div class="event-meta">
+                                    <div class="meta-item">
+                                        <i class="fas fa-calendar-alt"></i><span>${event.start_date} - ${event.end_date}</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <i class="fas fa-map-marker-alt"></i><span>${event.location}</span>
+                                    </div>
+                                </div>
+                                <span class="status-badge ${statusClass}">${statusText}</span>
+                                <p>${truncatedDesc}... ${fullDescLink}</p>
+                                <a href="register.html?event_id=${event.id}" class="btn">Daftar</a>
+                            </div>
+                        `;
+                        container.appendChild(eventCard);
+                    });
+                } else {
+                    message.textContent = 'Belum ada event yang tersedia.';
+                }
+            } catch (error) {
+                console.error("Error fetching events:", error);
+                message.textContent = 'Gagal memuat event. Pastikan Firebase sudah dikonfigurasi dengan benar.';
+            }
+        }
+        
+        function initMobileMenu() {
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const closeBtn = document.getElementById('close-btn');
+            const overlay = document.getElementById('overlay');
+
+            hamburgerBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('open');
+                overlay.classList.add('active');
+            });
+
+            closeBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                overlay.classList.remove('active');
+            });
+
+            overlay.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                overlay.classList.remove('active');
+            });
+        }
+
+    </script>
+</body>
+
+</html>
