@@ -40,17 +40,41 @@
         <span></span>
       </div>
       <div class="brand">
-        <img alt="Logo Yayasan" src="assets/logo-lamansia.png"/>
-        <div class="title">Yayasan <span>Langkah Emas</span> Indonesia</div>
+        <img alt="GYS Logo" src="assets/img/gys.png"/>
+        <div class="title">Global <span>Youth</span> Summit</div>
       </div>
       <nav class="menu">
         <a href="index.html">Home</a>
-        <a href="index.html#visi">Visi & Misi</a>
+        <a href="index.html#visi">Visi &amp; Misi</a>
         <a href="index.html#program">Program Kami</a>
         <a href="validasi_status.html">Cek Status</a>
       </nav>
     </div>
   </header>
+
+  <!-- MOBILE MENU -->
+  <nav class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-header">
+      <div class="brand">
+        <img alt="GYS Logo" src="assets/img/gys.png"/>
+      </div>
+      <button id="close-btn" aria-label="Tutup Menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <a href="index.html">Home</a>
+    <a href="index.html#visi">Visi &amp; Misi</a>
+    <a href="index.html#program">Program Kami</a>
+    <a href="validasi_status.html">Cek Status</a>
+
+    <a aria-label="Hubungi Kami" class="wa-mobile" href="https://wa.me/6288213976979?text=Saya%20tertarik%20dengan%20event%20ini">
+      <i class="fab fa-whatsapp"></i> <span>Hubungi via WhatsApp</span>
+    </a>
+  </nav>
+
+  <!-- Overlay -->
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
 
   <main class="container" style="margin-top: 40px; margin-bottom: 40px;">
     <div id="login-form">
@@ -111,8 +135,10 @@
             <label for="event-end-date">Tanggal Selesai</label>            
             <input type="date" id="event-end-date" />
             <input type="text" id="event-location" placeholder="Lokasi" />
-            <input type="text" id="event-banner-url" placeholder="URL Banner" required />
+            <input type="text" id="event-homepage-banner-url" placeholder="URL Banner Homepage (800x560px)" required />
+            <input type="text" id="event-detail-banner-url" placeholder="URL Banner Halaman Detail (1920x1080px)" required />
             <input type="text" id="event-admin-contact" placeholder="Kontak Admin" required />
+            <input type="number" id="exclusive-payment-amount" placeholder="Nominal Jalur Eksklusif" />
             <div class="checkbox-group">
               <label>
                 <input type="checkbox" id="event-active" />
@@ -163,48 +189,49 @@
     </div>
   </main>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-in">
-      <div>
-        <div class="footer-brand">
-          <img src="assets/logo-lamansia.png" alt="logo" style="height:32px"> 
-          <strong style="color:var(--paper); font-size: 16px;">Yayasan Langkah Emas Indonesia</strong>
-        </div>
-        <div class="footer-contact-info small">
-          <p>
-            <strong style="color: var(--gold);">Alamat:</strong><br>
-            Jl. H. Marjuki no 15 Rt.10 Rw. 05, Kedoya Selatan, Kebon Jeruk, Jakarta Barat
-          </p>
-          <p>
-            <strong style="color: var(--gold);">Kontak:</strong><br>
-            Telp: 0813-2091-799<br>
-            Email: igyslamansia@gmail.com
-          </p>
-        </div>
-        <div class="social-links">
-          <a href="mailto:igyslamansia@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+<footer>
+  <div class="footer-in">
+    <div>
+      <div class="footer-brand">
+        <img src="assets/img/gys.png" alt="logo" style="height:32px"> 
+        <strong style="color:var(--paper); font-size: 16px;">Global Youth Summit</strong>
+      </div>
+      <div class="footer-contact-info small">
+        <p>
+          <strong style="color: var(--gold);">Alamat:</strong><br>
+          Jl. Rasamala Blok N.8, RT.03/RW.04, Kedunghalang, Kec. Bogor Utara, Kota Bogor, Jawa Barat 16158
+        </p>
+        <p>
+          <strong style="color: var(--gold);">Kontak:</strong><br>
+          Telp: 088213976979<br>
+          Email: hallo.globalyouth@gmail.com
+        </p>
+      </div>
+      <div class="social-links">
+        <a href="mailto:hallo.globalyouth@gmail.com"><i class="fa-solid fa-envelope"></i></a>
           <a href="https://www.instagram.com/Globalyouthsummit_id/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://www.tiktok.com/@igysofficial.id" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
-<a href="https://drive.google.com/file/d/1XhFN_9BF3Sf3MKr3VbWWKSSjc87mGMVh/view?usp=sharing" target="_blank" title="Akta Notaris"><i class="fa-solid fa-file-alt"></i></a>        </div>
-      </div>
-      <div>
-        <strong style="color:var(--gold); font-size:16px;">Navigasi Cepat</strong>
-        <div class="small">
-          <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
-          <a href="event.html"><i class="fa-solid fa-calendar"></i> Semua Event</a>
-          <a href="validasi_status.html">Cek Status</a>
-        </div>
-      </div>
-      <div>
-        <strong style="color:var(--gold); font-size:16px;">Tentang Kami</strong>
-        <div class="small">
-          <a href="about.html"><i class="fa-solid fa-info-circle"></i> Visi & Misi</a>
-          <a href="terms.html"><i class="fa-solid fa-file-contract"></i> Syarat & Ketentuan</a>
-        </div>
+        <a href="https://www.tiktok.com/@" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://drive.google.com/file/d/1XhFN_9BF3Sf3MKr3VbWWKSSjc87mGMVh/view?usp=sharing" target="_blank" title="Akta Notaris"><i class="fa-solid fa-file-alt"></i></a>
       </div>
     </div>
-  </footer>
+    <div>
+      <strong style="color:var(--gold); font-size:16px;">Navigasi Cepat</strong>
+      <div class="small">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="event.html"><i class="fa-solid fa-calendar"></i> Semua Event</a>
+        <a href="validasi_status.html"><i class="fa-solid fa-magnifying-glass"></i> Cek Status</a>
+      </div>
+    </div>
+    <div>
+      <strong style="color:var(--gold); font-size:16px;">Tentang Kami</strong>
+      <div class="small">
+        <a href="about.html"><i class="fa-solid fa-info-circle"></i> Visi & Misi</a>
+        <a href="terms.html"><i class="fa-solid fa-file-contract"></i> Syarat & Ketentuan</a>
+        <a href="admin.html"><i class="fa-solid fa-user-shield"></i> Admin</a>
+      </div>
+    </div>
+  </div>
+</footer>
 
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>

@@ -130,8 +130,10 @@ document.addEventListener('DOMContentLoaded', () => {
           document.getElementById('event-start-date').value = event.start_date || '';
           document.getElementById('event-end-date').value = event.end_date || '';
           document.getElementById('event-location').value = event.location || '';
-          document.getElementById('event-banner-url').value = event.banner_url || '';
+          document.getElementById('event-homepage-banner-url').value = event.homepage_banner_url || event.banner_url || '';
+          document.getElementById('event-detail-banner-url').value = event.detail_banner_url || event.banner_url || '';
           document.getElementById('event-admin-contact').value = event.admin_contact || '';
+          document.getElementById('exclusive-payment-amount').value = event.exclusive_payment_amount || '';
           document.getElementById('event-active').checked = event.is_active || false;
           document.getElementById('event-registration-button').checked = event.registration_button_enabled || false;
 
@@ -178,6 +180,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    const exclusivePaymentAmountInput = document.getElementById('exclusive-payment-amount');
+    console.log('Raw exclusivePaymentAmountInput.value:', exclusivePaymentAmountInput.value);
+    const parsedExclusivePaymentAmount = parseInt(exclusivePaymentAmountInput.value, 10);
+    console.log('Parsed exclusivePaymentAmount:', parsedExclusivePaymentAmount);
+
     const eventData = {
       event_name: document.getElementById('event-name').value,
       description: document.getElementById('event-description').value,
@@ -187,12 +194,18 @@ document.addEventListener('DOMContentLoaded', () => {
       start_date: document.getElementById('event-start-date').value,
       end_date: document.getElementById('event-end-date').value,
       location: document.getElementById('event-location').value,
-      banner_url: document.getElementById('event-banner-url').value,
+      homepage_banner_url: document.getElementById('event-homepage-banner-url').value,
+      detail_banner_url: document.getElementById('event-detail-banner-url').value,
       admin_contact: document.getElementById('event-admin-contact').value,
+      exclusive_payment_amount: parsedExclusivePaymentAmount || 0,
       is_active: document.getElementById('event-active').checked,
       registration_button_enabled: document.getElementById('event-registration-button').checked,
       rundown: rundownData,
     };
+    console.log('eventData.exclusive_payment_amount before Firestore update:', eventData.exclusive_payment_amount);
+
+    // Hapus field banner_url yang lama jika ada
+    delete eventData.banner_url;
 
     try {
       if (id) {
@@ -210,3 +223,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+// --- Hamburger Menu Logic ---
+const hamburger = document.getElementById('hamburger-menu');
+const mobileMenu = document.getElementById('mobile-menu');
+const overlay = document.getElementById('mobile-menu-overlay');
+const closeBtn = document.getElementById('close-btn');
+
+function toggleMenu() {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    overlay.classList.toggle('open');
+}
+
+if (hamburger && mobileMenu && overlay && closeBtn) {
+    hamburger.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+    closeBtn.addEventListener('click', toggleMenu);
+}

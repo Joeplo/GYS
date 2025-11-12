@@ -13,13 +13,16 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/logo.png">
 
+
+
   <!-- Fonts & Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <!-- Main CSS -->
   <link rel="stylesheet" href="assets/css/style.css" />
-  <style>
+
+    <style>
     .main-content {
       padding: 40px 20px;
       max-width: 960px;
@@ -50,8 +53,9 @@
       margin-top: 30px;
     }
     .event-detail-card img {
-      max-width: 100%;
-      height: auto;
+      width: 100%;
+      height: 400px; /* Set a fixed height like the live site */
+      object-fit: cover; /* Ensure the image covers the area without distortion */
       border-radius: 8px;
       margin-bottom: 20px;
     }
@@ -132,6 +136,7 @@
       font-weight: bold; /* Membuat deskripsi menjadi tebal */
     }
   </style>
+
 </head>
 
 <body>
@@ -146,10 +151,12 @@
         <span></span>
         <span></span>
       </div>
+      
       <div class="brand">
-        <img alt="Logo GYS" src="assets/logo.png"/>
+        <img alt="Logo GYS" src="assets/img/gys.png"/>
         <div class="title">Global <span>Youth</span> Summit</div>
       </div>
+      
       <nav class="menu">
         <a href="index.html">Home</a>
         <a href="index.html#visi">Visi &amp; Misi</a>
@@ -163,17 +170,19 @@
   <nav class="mobile-menu" id="mobile-menu">
     <div class="mobile-menu-header">
       <div class="brand">
-        <img alt="Logo GYS" src="assets/logo.png"/>
+        <img alt="GYS Logo" src="assets/img/gys.png"/>
       </div>
       <button id="close-btn" aria-label="Tutup Menu">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
+
     <a href="index.html">Home</a>
     <a href="index.html#visi">Visi &amp; Misi</a>
     <a href="index.html#program">Program Kami</a>
     <a href="validasi_status.html">Cek Status</a>
-    <a aria-label="Hubungi Kami" class="wa-mobile" href="https://wa.me/6287779561341?text=Saya%20tertarik%20dengan%20event%20ini">
+
+    <a aria-label="Hubungi Kami" class="wa-mobile" href="https://wa.me/6288213976979?text=Saya%20tertarik%20dengan%20event%20ini">
       <i class="fab fa-whatsapp"></i> <span>Hubungi via WhatsApp</span>
     </a>
   </nav>
@@ -218,42 +227,48 @@
   </div>
 
   <footer>
-    <div class="footer-in">
-      <div>
-        <div class="footer-brand">
-          <img src="assets/logo.png" alt="logo" style="height:32px"> 
-          <strong style="color:var(--paper); font-size: 16px;">Global Youth Summit</strong>
-        </div>
-        <div class="footer-contact-info small">
-          <p><strong style="color: var(--gold);">Alamat:</strong><br>Jl. H. Marjuki no 15 Rt.10 Rw. 05, Kedoya Selatan, Kebon Jeruk, Jakarta Barat</p>
-          <p><strong style="color: var(--gold);">Kontak:</strong><br>Telp: 0813-2091-799<br>Email: igyslamansia@gmail.com</p>
-        </div>
-        <div class="social-links">
-          <a href="mailto:igyslamansia@gmail.com"><i class="fa-solid fa-envelope"></i></a>
-          <a href="https://www.instagram.com/igysofficial.id/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://www.tiktok.com/@igysofficial.id" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
-          <a href="https://drive.google.com/file/d/1HVoKtjLi5knSShPOl6EWIdOOhj6aIqKs/view?usp=drive_link" target="_blank" title="Akta Notaris"><i class="fa-solid fa-file-alt"></i></a>
-        </div>
+  <div class="footer-in">
+    <div>
+      <div class="footer-brand">
+        <img src="assets/img/gys.png" alt="logo" style="height:32px"> 
+        <strong style="color:var(--paper); font-size: 16px;">Global Youth Summit</strong>
       </div>
-      <div>
-        <strong style="color:var(--gold); font-size:16px;">Navigasi Cepat</strong>
-        <div class="small">
-          <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
-          <a href="event.html"><i class="fa-solid fa-calendar"></i> Semua Event</a>
-          <a href="validasi_status.html"><i class="fa-solid fa-magnifying-glass"></i> Cek Status</a>
-        </div>
+      <div class="footer-contact-info small">
+        <p>
+          <strong style="color: var(--gold);">Alamat:</strong><br>
+          Jl. Rasamala Blok N.8, RT.03/RW.04, Kedunghalang, Kec. Bogor Utara, Kota Bogor, Jawa Barat 16158
+        </p>
+        <p>
+          <strong style="color: var(--gold);">Kontak:</strong><br>
+          Telp: 088213976979<br>
+          Email: hallo.globalyouth@gmail.com
+        </p>
       </div>
-      <div>
-        <strong style="color:var(--gold); font-size:16px;">Tentang Kami</strong>
-        <div class="small">
-          <a href="about.html"><i class="fa-solid fa-info-circle"></i> Visi & Misi</a>
-          <a href="contact.html"><i class="fa-solid fa-envelope"></i> Kontak Kami</a>
-          <a href="terms.html"><i class="fa-solid fa-file-contract"></i> Syarat & Ketentuan</a>
-          <a href="admin.html"><i class="fa-solid fa-user-shield"></i> Admin</a>
-        </div>
+      <div class="social-links">
+        <a href="mailto:hallo.globalyouth@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+          <a href="https://www.instagram.com/Globalyouthsummit_id/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://drive.google.com/file/d/1XhFN_9BF3Sf3MKr3VbWWKSSjc87mGMVh/view?usp=sharing" target="_blank" title="Akta Notaris"><i class="fa-solid fa-file-alt"></i></a>
       </div>
     </div>
-  </footer>
+    <div>
+      <strong style="color:var(--gold); font-size:16px;">Navigasi Cepat</strong>
+      <div class="small">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="event.html"><i class="fa-solid fa-calendar"></i> Semua Event</a>
+        <a href="validasi_status.html"><i class="fa-solid fa-magnifying-glass"></i> Cek Status</a>
+      </div>
+    </div>
+    <div>
+      <strong style="color:var(--gold); font-size:16px;">Tentang Kami</strong>
+      <div class="small">
+        <a href="about.html"><i class="fa-solid fa-info-circle"></i> Visi & Misi</a>
+        <a href="terms.html"><i class="fa-solid fa-file-contract"></i> Syarat & Ketentuan</a>
+        <a href="admin.html"><i class="fa-solid fa-user-shield"></i> Admin</a>
+      </div>
+    </div>
+  </div>
+</footer>
 
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
@@ -311,7 +326,7 @@
 
           // --- Populate Banner Image (Defensive) ---
           let finalImageUrl = 'assets/event_default.png';
-          const originalLinkFromDB = event.banner_url;
+          const originalLinkFromDB = event.detail_banner_url || event.banner_url;
           if (originalLinkFromDB && typeof originalLinkFromDB === 'string') {
             if (originalLinkFromDB.includes('drive.google.com')) {
               if (originalLinkFromDB.includes('/uc?export=view&id=')) {

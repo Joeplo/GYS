@@ -3,146 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Formulir Pendaftaran - Lamansia</title>
-  <!-- Link to existing stylesheet -->
-  <link rel="stylesheet" href="assets/css/stylee209.css" />
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Internal CSS for custom styling and overrides -->
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #f3f4f6;
-      color: #374151;
-    }
-
-    .container {
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 20px;
-      background-color: #ffffff;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-      border-radius: 8px;
-    }
-
-    .form-section-heading {
-      font-weight: bold;
-      font-size: 18px;
-      margin-bottom: 8px;
-      color: #111827;
-    }
-
-    .form-section-divider {
-      border-bottom: 1px solid #e5e7eb;
-      margin-bottom: 16px; /* Adjusted margin to be consistent with original form-group spacing */
-    }
-
-    /* Ensure form-group margin is consistent */
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: 500;
-      color: #374151; /* Dark gray as requested */
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="tel"],
-    input[type="date"],
-    input[type="url"],
-    select,
-    textarea {
-      width: 100%;
-      border: 1px solid #D1D5DB;
-      border-radius: 6px;
-      padding: 10px 14px;
-      box-sizing: border-box; /* Ensures padding doesn't affect width */
-    }
-    
-    input[type="file"] {
-        width: 100%;
-        /* Adjust padding for file input if needed, as browsers style them differently */
-        padding: 8px 10px; 
-    }
-
-    .file-preview {
-        font-size: 0.9em;
-        color: #6b7280;
-        margin-top: 5px;
-        word-break: break-all; /* Handle long filenames */
-    }
-
-    .btn.primary {
-      background-color: #FACC15;
-      color: #422006; /* Dark text for contrast */
-      font-weight: bold;
-      border: none;
-      border-radius: 6px;
-      padding: 12px 20px;
-      width: 100%;
-      cursor: pointer;
-      transition: background-color 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn.primary:hover {
-      background-color: #EAB308;
-    }
-    
-    .btn.primary:disabled {
-      background-color: #fde68a;
-      cursor: not-allowed;
-    }
-
-    /* Spinner Animation */
-    .spinner {
-      width: 20px;
-      height: 20px;
-      border: 2px solid rgba(0,0,0,0.2);
-      border-top-color: #422006; /* Spinner color matching button text */
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-      margin-right: 10px;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 768px) {
-        .container {
-            margin: 20px;
-            padding: 15px;
-        }
-        input[type="text"],
-        input[type="email"],
-        input[type="tel"],
-        input[type="date"],
-        input[type="url"],
-        select,
-        textarea {
-            padding: 8px 12px;
-        }
-        .btn.primary {
-            padding: 10px 15px;
-        }
-    }
-  </style>
+  <title>Formulir Pendaftaran - Yayasan Langkah Emas Indonesia</title>
+  <link rel="icon" type="image/png" href="assets/lamansia.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
-  <div class="container">
+  <!-- Overlay -->
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+
+  <!-- HEADER / NAVBAR -->
+  <header>
+    <div class="container nav">
+      <div class="hamburger-menu" id="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="brand">
+        <img alt="GYS Logo" src="assets/img/gys.png"/>
+        <div class="title">Global <span>Youth</span> Summit</div>
+      </div>
+      <nav class="menu">
+        <a href="index.html">Home</a>
+        <a href="index.html#visi">Visi &amp; Misi</a>
+        <a href="index.html#program">Program Kami</a>
+        <a href="validasi_status.html">Cek Status</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <nav class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-header">
+      <div class="brand">
+        <img alt="GYS Logo" src="assets/img/gys.png"/>
+      </div>
+      <button id="close-btn" aria-label="Tutup Menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <a href="index.html">Home</a>
+    <a href="index.html#visi">Visi &amp; Misi</a>
+    <a href="index.html#program">Program Kami</a>
+    <a href="validasi_status.html">Cek Status</a>
+
+    <a aria-label="Hubungi Kami" class="wa-mobile" href="https://wa.me/6288213976979?text=Saya%20tertarik%20dengan%20event%20ini">
+      <i class="fab fa-whatsapp"></i> <span>Hubungi via WhatsApp</span>
+    </a>
+  </nav>
+
+  <main class="form-container">
     <div class="card">
-      <!-- Main Form Title -->
       <h3 class="form-section-heading" style="font-size: 24px; text-align: center; margin-bottom: 24px;">Formulir Pendaftaran</h3>
       <div class="form-section-divider"></div>
 
@@ -152,7 +66,6 @@
       </div>
 
       <form id="registration-form">
-        <!-- SECTION: Data Diri -->
         <h4 class="form-section-heading">Data Diri</h4>
         <div class="form-section-divider"></div>
         <div class="form-group">
@@ -196,7 +109,6 @@
           <input type="text" id="instansi" name="instansi" required disabled>
         </div>
 
-        <!-- SECTION: Pilihan Event -->
         <h4 class="form-section-heading">Pilihan Event</h4>
         <div class="form-section-divider"></div>
         <div class="form-group">
@@ -210,7 +122,6 @@
           <input type="text" id="info" name="info" required disabled>
         </div>
 
-        <!-- SECTION: Social Media -->
         <h4 class="form-section-heading">Social Media</h4>
         <div class="form-section-divider"></div>
         <div class="form-group">
@@ -222,8 +133,7 @@
           <input type="text" id="tiktok" name="tiktok" disabled>
         </div>
 
-        <!-- SECTION: Profile & Motivasi -->
-        <h4 class="section-title form-section-heading">Profile & Motivasi</h4>
+        <h4 class="form-section-heading">Profile & Motivasi</h4>
         <div class="form-section-divider"></div>
         <div class="form-group">
           <label for="twibbon">Link Twibbon *</label>
@@ -239,25 +149,10 @@
           <textarea id="motivasi" name="motivasi" rows="4" required disabled></textarea>
         </div>
 
-        <!-- SECTION: Verifikasi & Pembayaran -->
-        <h4 class="form-section-heading">Verifikasi & Pembayaran</h4>
-        <div class="form-section-divider"></div>
-        <div class="form-group">
-          <label for="referral">Kode Referral (Opsional)</label>
-          <input type="text" id="referral" name="referral" disabled>
-        </div>
+       
 
-        <!-- SECTION: Pilihan Metode Pendaftaran -->
-        <h4 class="form-section-heading">Pilihan Metode Pendaftaran</h4>
-        <div class="form-section-divider"></div>
-        <div class="form-group">
-          <input type="radio" id="online" name="metode" value="online" disabled>
-          <label for="online">Online</label>
-          <input type="radio" id="offline" name="metode" value="offline" disabled>
-          <label for="offline">Offline</label>
-        </div>
+       
 
-        <!-- SECTION: Jalur Pendaftaran -->
         <h4 class="form-section-heading">Jalur Pendaftaran</h4>
         <div class="form-section-divider"></div>
         <div class="form-group">
@@ -269,7 +164,7 @@
 
         <div id="jalur-eksklusif-content" class="exclusive-payment-section" style="display: none;">
           <p>Silakan melakukan payment sebesar Rp.35.000</p>
-          <p>via Gopay dengan nomor 0813-2091-799 a.n Yayasan Langkah Emas Indonesia</p>
+          <p>via Gopay dengan nomor 0813-2091-799 a.n Globalyouthsummit</p>
           <div class="form-group">
             <label for="bukti-pembayaran">Upload Bukti Pembayaran *</label>
             <input type="file" id="bukti-pembayaran" name="bukti-pembayaran" disabled>
@@ -310,11 +205,56 @@
       </form>
     </div>
     <div id="registration-result"></div>
+  </main>
+
+  <footer>
+  <div class="footer-in">
+    <div>
+      <div class="footer-brand">
+        <img src="assets/img/gys.png" alt="logo" style="height:32px"> 
+        <strong style="color:var(--paper); font-size: 16px;">Global Youth Summit</strong>
+      </div>
+      <div class="footer-contact-info small">
+        <p>
+          <strong style="color: var(--gold);">Alamat:</strong><br>
+          Jl. Rasamala Blok N.8, RT.03/RW.04, Kedunghalang, Kec. Bogor Utara, Kota Bogor, Jawa Barat 16158
+        </p>
+        <p>
+          <strong style="color: var(--gold);">Kontak:</strong><br>
+          Telp: 088213976979<br>
+          Email: hallo.globalyouth@gmail.com
+        </p>
+      </div>
+      <div class="social-links">
+        <a href="mailto:hallo.globalyouth@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+          <a href="https://www.instagram.com/Globalyouthsummit_id/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://drive.google.com/file/d/1XhFN_9BF3Sf3MKr3VbWWKSSjc87mGMVh/view?usp=sharing" target="_blank" title="Akta Notaris"><i class="fa-solid fa-file-alt"></i></a>
+      </div>
+    </div>
+    <div>
+      <strong style="color:var(--gold); font-size:16px;">Navigasi Cepat</strong>
+      <div class="small">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="event.html"><i class="fa-solid fa-calendar"></i> Semua Event</a>
+        <a href="validasi_status.html"><i class="fa-solid fa-magnifying-glass"></i> Cek Status</a>
+      </div>
+    </div>
+    <div>
+      <strong style="color:var(--gold); font-size:16px;">Tentang Kami</strong>
+      <div class="small">
+        <a href="about.html"><i class="fa-solid fa-info-circle"></i> Visi & Misi</a>
+        <a href="terms.html"><i class="fa-solid fa-file-contract"></i> Syarat & Ketentuan</a>
+        <a href="admin.html"><i class="fa-solid fa-user-shield"></i> Admin</a>
+      </div>
+    </div>
   </div>
+</footer>
 
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
   <script src="assets/js/firebase-init.js"></script>
+  <script src="assets/js/main.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // --- FORM ELEMENTS ---
@@ -336,7 +276,12 @@
 
       // --- HELPER: Get Event ID from URL ---
       const urlParams = new URLSearchParams(window.location.search);
-      const eventIdFromUrl = urlParams.get('id_event');
+      const eventIdFromUrl = urlParams.get('event_id');
+
+      // --- EVENT LISTENER: Event Selection Change ---
+      eventSelection.addEventListener('change', () => {
+        updatePaymentInfo(eventSelection.value);
+      });
 
       // --- FUNCTION: Load Events ---
       async function loadEventsForRegistration() {
@@ -365,6 +310,7 @@
           // Pre-select event if ID is in URL
           if (eventIdFromUrl && events.some(e => e.id === eventIdFromUrl)) {
             eventSelection.value = eventIdFromUrl;
+            updatePaymentInfo(eventIdFromUrl); // Initial payment info update
           }
 
         } catch (error) {
@@ -425,7 +371,6 @@
           return false;
         }
         
-        // Validate radio buttons for Pilihan Metode Pendaftaran
         const metodeOnline = document.getElementById('online');
         const metodeOffline = document.getElementById('offline');
         if (metodeOnline && metodeOffline && !metodeOnline.checked && !metodeOffline.checked) {
@@ -433,7 +378,6 @@
             return false;
         }
 
-        // Validate radio buttons for Jalur Pendaftaran
         const jalurEksklusif = document.getElementById('jalur-eksklusif');
         const jalurPoster = document.getElementById('jalur-poster');
         if (jalurEksklusif && jalurPoster && !jalurEksklusif.checked && !jalurPoster.checked) {
@@ -441,7 +385,6 @@
             return false;
         }
 
-        // Conditional validation for Jalur Eksklusif content
         if (jalurEksklusif && jalurEksklusif.checked) {
             const buktiPembayaran = document.getElementById('bukti-pembayaran');
             if (buktiPembayaran && !buktiPembayaran.value.trim()) {
@@ -451,7 +394,6 @@
             }
         }
 
-        // Conditional validation for Jalur Poster content
         if (jalurPoster && jalurPoster.checked) {
             const igFeed = document.getElementById('ig-feed');
             const igStory = document.getElementById('ig-story');
@@ -490,21 +432,18 @@
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         
-        // 1. Validate form
         if (!validateForm()) {
           return;
         }
 
-        // 2. Show loading state
         submitButton.disabled = true;
         buttonText.textContent = 'Mengirim...';
         spinner.style.display = 'block';
 
-        // 3. Collect form data
         const eventId = eventSelection.value;
         const participantData = {};
         for (const element of formElements) {
-          if (element.name && element.type !== 'submit' && element.type !== 'file') { // Exclude file inputs for direct data collection
+          if (element.name && element.type !== 'submit' && element.type !== 'file') {
              if (element.type === 'checkbox' || element.type === 'radio') {
                 if(element.checked) {
                     participantData[element.name] = element.value;
@@ -517,23 +456,18 @@
         participantData.status = 'Registered';
         participantData.created_at = firebase.firestore.FieldValue.serverTimestamp();
 
-        // 4. Generate Unique Registration Number
         const regNumberPrefix = "IGYS24";
         const randomNumber = Math.floor(100000 + Math.random() * 900000);
         const registrationNumber = `${regNumberPrefix}-${randomNumber}`;
         participantData.nomor_pendaftaran = registrationNumber;
 
-        // 5. Submit to Firestore
         try {
           const nameSlug = participantData.nama.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-');
           const uniqueSuffix = Date.now().toString().slice(-6);
           const customDocId = `${nameSlug}-${uniqueSuffix}`;
 
-          // Note: File upload logic to Firebase Storage would be needed here for a complete solution.
-          // This example focuses on saving text data to Firestore.
           await db.collection('events').doc(eventId).collection('participants').doc(customDocId).set(participantData);
           
-          // 6. Show success message
           form.style.display = 'none';
           registrationResult.innerHTML = `
             <div style="padding: 20px; border: 1px solid green; background-color: #e8f5e9; text-align: center; border-radius: 8px;">
@@ -548,18 +482,38 @@
         } catch (error) {
           console.error('Error registering participant:', error);
           alert('Pendaftaran gagal. Silakan coba lagi. Error: ' + error.message);
-          // 7. Reset button on error
           submitButton.disabled = false;
           buttonText.textContent = 'Daftar Sekarang';
           spinner.style.display = 'none';
         }
       });
 
-      // --- Original logic for enabling/disabling fields based on terms checkbox ---
       const jalurEksklusifRadio = document.getElementById('jalur-eksklusif');
       const jalurPosterRadio = document.getElementById('jalur-poster');
       const jalurEksklusifContent = document.getElementById('jalur-eksklusif-content');
       const jalurPosterContent = document.getElementById('jalur-poster-content');
+
+      // --- FUNCTION: Update Payment Info ---
+      async function updatePaymentInfo(eventId) {
+        if (!eventId) {
+          jalurEksklusifContent.querySelector('p:first-child').textContent = 'Silakan melakukan payment sebesar Rp...';
+          return;
+        }
+        try {
+          const eventDoc = await db.collection('events').doc(eventId).get();
+          if (eventDoc.exists) {
+            const eventData = eventDoc.data();
+            console.log('eventData.exclusive_payment_amount from Firestore:', eventData.exclusive_payment_amount);
+            const paymentAmount = eventData.exclusive_payment_amount || 0; // Ensure it's a number, default to 0
+            console.log('paymentAmount before formatting:', paymentAmount);
+            const formattedAmount = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(paymentAmount);
+            console.log('formattedAmount:', formattedAmount);
+            jalurEksklusifContent.querySelector('p:first-child').textContent = `Silakan melakukan payment sebesar ${formattedAmount}`;
+          }
+        } catch (error) {
+          console.error("Error fetching payment info:", error);
+        }
+      }
 
       const igFeedCheckbox = document.getElementById('ig-feed');
       const igStoryCheckbox = document.getElementById('ig-story');
@@ -570,22 +524,17 @@
         const isJalurEksklusif = jalurEksklusifRadio.checked;
         const isJalurPoster = jalurPosterRadio.checked;
 
-        // Disable/enable all form elements except terms and jalur radio buttons
         for (let i = 0; i < formElements.length; i++) {
           const element = formElements[i];
-          // Only enable if terms are checked AND it's not the terms checkbox itself
-          // And not the jalur radio buttons, which are handled separately
           if (element.id !== 'terms' && element.name !== 'jalur' && element.type !== 'submit') {
             element.disabled = !isTermsChecked;
           }
         }
         
-        // Always enable/disable jalur radio buttons based on terms checkbox
         if (jalurEksklusifRadio) jalurEksklusifRadio.disabled = !isTermsChecked;
         if (jalurPosterRadio) jalurPosterRadio.disabled = !isTermsChecked;
-        if (submitButton) submitButton.disabled = !isTermsChecked; // Also disable main submit button
+        if (submitButton) submitButton.disabled = !isTermsChecked;
 
-        // Handle Jalur Eksklusif fields
         if (jalurEksklusifContent) {
             if (isJalurEksklusif && isTermsChecked) {
                 jalurEksklusifContent.style.display = 'block';
@@ -596,13 +545,11 @@
             }
         }
 
-        // Handle Jalur Upload Poster fields
         if (jalurPosterContent) {
             if (isJalurPoster && isTermsChecked) {
                 jalurPosterContent.style.display = 'block';
                 if (igFeedCheckbox) igFeedCheckbox.disabled = false;
                 if (igStoryCheckbox) igStoryCheckbox.disabled = false;
-                // Enable verifikasi button only if both checkboxes are checked
                 if (verifikasiButton) verifikasiButton.disabled = !(igFeedCheckbox && igFeedCheckbox.checked && igStoryCheckbox && igStoryCheckbox.checked);
             } else {
                 jalurPosterContent.style.display = 'none';
@@ -613,7 +560,6 @@
         }
       }
 
-      // Initial state setup
       updateFormFieldsState();
 
       termsCheckbox.addEventListener('change', updateFormFieldsState);
@@ -622,7 +568,6 @@
       if (igFeedCheckbox) igFeedCheckbox.addEventListener('change', updateFormFieldsState);
       if (igStoryCheckbox) igStoryCheckbox.addEventListener('change', updateFormFieldsState);
 
-      // --- INITIALIZE: Load events on page load ---
       loadEventsForRegistration();
     });
   </script>

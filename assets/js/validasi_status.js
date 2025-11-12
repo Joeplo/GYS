@@ -1,4 +1,27 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // ==================== MOBILE MENU ====================
+  const hamburger = document.getElementById('hamburger-menu');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const closeBtn = document.getElementById('close-btn');
+  const overlay = document.getElementById('mobile-menu-overlay');
+
+  if (hamburger && mobileMenu && closeBtn && overlay) {
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      overlay.classList.add('open');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      overlay.classList.remove('open');
+    });
+
+    overlay.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      overlay.classList.remove('open');
+    });
+  }
+
   const statusForm = document.getElementById('status-form');
   const statusResult = document.getElementById('status-result');
 
