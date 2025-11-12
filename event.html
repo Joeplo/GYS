@@ -132,8 +132,26 @@
             
             const truncatedDesc = event.description ? event.description.substring(0, 100) : 'Tidak ada deskripsi.';
 
+            // --- Google Drive URL Processing ---
+            let finalImageUrl = 'assets/event_default.png';
+            const originalLinkFromDB = event.homepage_banner_url || event.banner_url;
+            if (originalLinkFromDB && typeof originalLinkFromDB === 'string') {
+              if (originalLinkFromDB.includes('drive.google.com')) {
+                if (originalLinkFromDB.includes('/uc?export=view&id=')) {
+                  finalImageUrl = originalLinkFromDB;
+                } else if (originalLinkFromDB.includes('/file/d/')) {
+                  try {
+                    const fileId = originalLinkFromDB.split('/d/')[1].split('/')[0];
+                    finalImageUrl = `https://drive.google.com/uc?export=view&id=${fileId}`;
+                  } catch (e) { console.error(`Gagal memproses link Google Drive: ${originalLinkFromDB}`, e); }
+                }
+              } else if (originalLinkFromDB.startsWith('http')) {
+                finalImageUrl = originalLinkFromDB;
+              }
+            }
+
             card.innerHTML = `
-              <img src="${event.banner_url || 'assets/event_default.png'}" alt="${event.event_name}" style="width:100%; height: 200px; object-fit: cover;">
+              <img src="${finalImageUrl}" alt="${event.event_name}" style="width:100%; height: 200px; object-fit: cover;">
               <div class="event-card-content" style="padding: 15px; display: flex; flex-direction: column; flex-grow: 1;">
                   <h3 style="font-size: 18px;">${event.event_name}</h3>
                   <p style="font-size: 14px; color: var(--muted); flex-grow: 1;">${truncatedDesc}...</p>
