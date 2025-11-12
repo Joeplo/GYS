@@ -63,30 +63,37 @@
       margin-bottom: 10px;
     }
     .event-info-grid {
-      display: flex;
-      justify-content: space-around;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 20px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
+      margin: 30px 0;
     }
     .event-info-grid .info-item {
-      flex: 1;
-      min-width: 150px;
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 12px;
+      padding: 20px;
       text-align: center;
-      padding: 10px;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      background-color: #FFD700; /* Yellow-orange color */
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .event-info-grid .info-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
     }
     .event-info-grid .info-label {
-      font-weight: bold;
-      color: #053F5C;
-      margin-bottom: 5px;
-      font-size: 1.1em;
+      font-weight: 600;
+      color: #333; /* Darker text for contrast on yellow background */
+      margin-bottom: 8px;
+      font-size: 1em;
+      display: block;
+      background-color: #FFD700; /* Yellow-orange color */
+      padding: 5px 10px; /* Add some padding */
+      border-radius: 5px; /* Slightly rounded corners */
     }
     .event-info-grid .info-value {
-      color: #334155;
-      font-size: 0.95em;
+      color: #495057;
+      font-size: 1.1em;
+      font-weight: 700;
     }
     /* RUNDOWN STYLES */
     .rundown-nav {

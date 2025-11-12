@@ -105,6 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <td>${event.status}</td>
               <td>${event.is_active}</td>
               <td>
+                <button class="action-btn view-participants-btn" data-id="${event.id}" data-name="${event.event_name}">Lihat Partisipan</button>
                 <button class="action-btn edit-btn" data-id="${event.id}">Edit</button>
                 <button class="action-btn delete-btn" data-id="${event.id}">Hapus</button>
               </td>
@@ -112,6 +113,13 @@ document.addEventListener('DOMContentLoaded', () => {
           `).join('')}
         </tbody>`;
       eventList.appendChild(table);
+
+      // --- Add Event Listeners for Action Buttons ---
+      eventList.querySelectorAll('.view-participants-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          loadParticipants(btn.dataset.id, btn.dataset.name);
+        });
+      });
 
       eventList.querySelectorAll('.edit-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -157,6 +165,47 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     } catch (e) {
       console.error('Error loading events:', e);
+    }
+  }
+
+  // --- PARTICIPANT MANAGEMENT ---
+  async function loadParticipants(eventId, eventName) {
+    const container = document.getElementById('participant-list-container');
+    const title = document.getElementById('participant-list-title');
+    const list = document.getElementById('participant-list');
+
+    title.textContent = `Daftar Partisipan untuk: ${eventName}`;
+    list.innerHTML = '<tr><td colspan="8">Memuat partisipan...</td></tr>';
+    container.style.display = 'block';
+
+    try {
+      const snapshot = await db.collection('events').doc(eventId).collection('participants').get();
+      if (snapshot.empty) {
+        list.innerHTML = '<tr><td colspan="8">Belum ada partisipan untuk event ini.</td></tr>';
+        return;
+      }
+
+      list.innerHTML = '';
+      snapshot.forEach(doc => {
+        const p = doc.data();
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${p.nama || ''}</td>
+          <td>${p.nomor_pendaftaran || ''}</td>
+          <td>${p.email || ''}</td>
+          <td>${p.telepon || ''}</td>
+          <td>${p.kota || ''}</td>
+          <td>${p.jalur || ''}</td>
+          <td>${p.status || ''}</td>
+          <td>
+            <button class="action-btn">Edit</button>
+          </td>
+        `;
+        list.appendChild(row);
+      });
+    } catch (error) {
+      console.error(`Error loading participants for event ${eventId}:`, error);
+      list.innerHTML = `<tr><td colspan="8">Gagal memuat partisipan. Error: ${error.message}</td></tr>`;
     }
   }
 
