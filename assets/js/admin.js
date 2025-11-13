@@ -175,13 +175,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const list = document.getElementById('participant-list');
 
     title.textContent = `Daftar Partisipan untuk: ${eventName}`;
-    list.innerHTML = '<tr><td colspan="8">Memuat partisipan...</td></tr>';
+    list.innerHTML = '<tr><td colspan="9">Memuat partisipan...</td></tr>';
     container.style.display = 'block';
 
     try {
       const snapshot = await db.collection('events').doc(eventId).collection('participants').get();
       if (snapshot.empty) {
-        list.innerHTML = '<tr><td colspan="8">Belum ada partisipan untuk event ini.</td></tr>';
+        list.innerHTML = '<tr><td colspan="9">Belum ada partisipan untuk event ini.</td></tr>';
         return;
       }
 
@@ -198,16 +198,205 @@ document.addEventListener('DOMContentLoaded', () => {
           <td>${p.jalur || ''}</td>
           <td>${p.status || ''}</td>
           <td>
-            <button class="action-btn">Edit</button>
+            ${p.buktiUrl ? `<a href="${p.buktiUrl}" target="_blank"><img src="${p.buktiUrl}" alt="Bukti" style="max-width: 100px; height: auto;"></a>` : ''}
+            ${p.buktiPembayaranUrl ? `<a href="${p.buktiPembayaranUrl}" target="_blank"><img src="${p.buktiPembayaranUrl}" alt="Bukti Bayar" style="max-width: 100px; height: auto;"></a>` : ''}
+          </td>
+          <td>
+            <button class="action-btn view-detail-btn" data-id="${doc.id}" data-event-id="${eventId}">Detail</button>
+            <button class="action-btn delete-participant-btn" data-id="${doc.id}" data-event-id="${eventId}">Hapus</button>
           </td>
         `;
         list.appendChild(row);
       });
+
+      // Add event listeners for detail buttons
+      list.querySelectorAll('.view-detail-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const participantId = btn.dataset.id;
+          const eventId = btn.dataset.eventId;
+          const participantDoc = await db.collection('events').doc(eventId).collection('participants').doc(participantId).get();
+          if (participantDoc.exists) {
+            const participantData = participantDoc.data();
+            // Pass participant and event IDs to the details modal
+            showParticipantDetails(participantData, participantId, eventId);
+          } else {
+            alert('Detail partisipan tidak ditemukan.');
+          }
+        });
+      });
+
+      // Add event listeners for delete buttons
+      list.querySelectorAll('.delete-participant-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const participantId = btn.dataset.id;
+          const eventId = btn.dataset.eventId;
+          if (confirm('Yakin ingin menghapus partisipan ini?')) {
+            try {
+              await db.collection('events').doc(eventId).collection('participants').doc(participantId).delete();
+              alert('Partisipan berhasil dihapus.');
+              const eventName = document.getElementById('participant-list-title').textContent.replace('Daftar Partisipan untuk: ', '');
+              loadParticipants(eventId, eventName); // Reload the list
+            } catch (error) {
+              console.error('Error deleting participant:', error);
+              alert('Gagal menghapus partisipan: ' + error.message);
+            }
+          }
+        });
+      });
+
     } catch (error) {
       console.error(`Error loading participants for event ${eventId}:`, error);
-      list.innerHTML = `<tr><td colspan="8">Gagal memuat partisipan. Error: ${error.message}</td></tr>`;
+      list.innerHTML = `<tr><td colspan="9">Gagal memuat partisipan. Error: ${error.message}</td></tr>`;
     }
   }
+
+  // --- FUNCTION: Show Participant Details in Modal ---
+  function showParticipantDetails(p, participantId, eventId) {
+    const modal = document.getElementById('participant-detail-modal');
+    const modalBody = document.getElementById('modal-body');
+    modalBody.innerHTML = `
+      <p><strong>Nama Lengkap:</strong> ${p.nama || ''}</p>
+      <p><strong>Nomor Pendaftaran:</strong> ${p.nomor_pendaftaran || ''}</p>
+      <p><strong>Email:</strong> ${p.email || ''}</p>
+      <p><strong>Nomor WhatsApp:</strong> ${p.telepon || ''}</p>
+      <p><strong>Jenis Kelamin:</strong> ${p.gender || ''}</p>
+      <p><strong>Tanggal Lahir:</strong> ${p.dob || ''}</p>
+      <p><strong>Kota/Kabupaten:</strong> ${p.kota || ''}</p>
+      <p><strong>Provinsi:</strong> ${p.provinsi || ''}</p>
+      <p><strong>Pekerjaan:</strong> ${p.pekerjaan || ''}</p>
+      <p><strong>Asal Instansi:</strong> ${p.instansi || ''}</p>
+      <p><strong>Event Dipilih:</strong> ${p['event-selection'] || ''}</p>
+      <p><strong>Info Didapat Dari:</strong> ${p.info || ''}</p>
+      <p><strong>Username Instagram:</strong> ${p.instagram || ''}</p>
+      <p><strong>Username TikTok:</strong> ${p.tiktok || ''}</p>
+      <p><strong>Motivasi:</strong> ${p.motivasi || ''}</p>
+      <p><strong>Jalur Pendaftaran:</strong> ${p.jalur || ''}</p>
+      <p><strong>Status Pendaftaran:</strong> ${p.status || ''}</p>
+      ${p.buktiUrl ? `<p><strong>Bukti Follow & Share:</strong> <a href="${p.buktiUrl}" target="_blank">Lihat Gambar</a></p><img src="${p.buktiUrl}" alt="Bukti Follow & Share" style="max-width: 100%; height: auto; margin-top: 10px;">` : ''}
+      ${p.buktiPembayaranUrl ? `<p><strong>Bukti Pembayaran:</strong> <a href="${p.buktiPembayaranUrl}" target="_blank">Lihat Gambar</a></p><img src="${p.buktiPembayaranUrl}" alt="Bukti Pembayaran" style="max-width: 100%; height: auto; margin-top: 10px;">` : ''}
+      <button class="action-btn edit-participant-btn" data-id="${participantId}" data-event-id="${eventId}">Edit Partisipan</button>
+    `;
+    modal.style.display = 'block';
+
+    // Close modal when 'x' is clicked
+    modal.querySelector('.close-btn').onclick = () => {
+      modal.style.display = 'none';
+    };
+
+    // Close modal when clicking outside
+    window.onclick = (event) => {
+      if (event.target == modal) {
+        modal.style.display = 'none';
+      }
+    };
+  }
+
+  // --- Participant Form Management ---
+  const participantForm = document.getElementById('participant-form');
+  const participantIdInput = document.getElementById('participant-id');
+  const participantEventIdInput = document.getElementById('participant-event-id');
+  const participantNameInput = document.getElementById('participant-name');
+  const participantEmailInput = document.getElementById('participant-email');
+  const participantTeleponInput = document.getElementById('participant-telepon');
+  const participantEventInput = document.getElementById('participant-event');
+  const participantGenderInput = document.getElementById('participant-gender');
+  const participantDobInput = document.getElementById('participant-dob');
+  const participantKotaInput = document.getElementById('participant-kota');
+  const participantProvinsiInput = document.getElementById('participant-provinsi');
+  const participantPekerjaanInput = document.getElementById('participant-pekerjaan');
+  const participantInstansiInput = document.getElementById('participant-instansi');
+  const participantInfoInput = document.getElementById('participant-info');
+  const participantInstagramInput = document.getElementById('participant-instagram');
+  const participantTiktokInput = document.getElementById('participant-tiktok');
+  const participantTwibbonInput = document.getElementById('participant-twibbon');
+  const participantMotivasiInput = document.getElementById('participant-motivasi');
+  const participantJalurInput = document.getElementById('participant-jalur');
+  const participantStatusInput = document.getElementById('participant-status');
+
+  // Function to populate participant form for editing
+  async function editParticipant(participantId, eventId) {
+    switchTab('forms-tab'); // Switch to forms tab where participant form is
+    const participantDoc = await db.collection('events').doc(eventId).collection('participants').doc(participantId).get();
+    if (participantDoc.exists) {
+      const p = participantDoc.data();
+      participantIdInput.value = participantId;
+      participantEventIdInput.value = eventId; // Store eventId in hidden input
+      participantNameInput.value = p.nama || '';
+      participantEmailInput.value = p.email || '';
+      participantTeleponInput.value = p.telepon || '';
+      participantEventInput.value = p['event-selection'] || '';
+      participantGenderInput.value = p.gender || '';
+      participantDobInput.value = p.dob || '';
+      participantKotaInput.value = p.kota || '';
+      participantProvinsiInput.value = p.provinsi || '';
+      participantPekerjaanInput.value = p.pekerjaan || '';
+      participantInstansiInput.value = p.instansi || '';
+      participantInfoInput.value = p.info || '';
+      participantInstagramInput.value = p.instagram || '';
+      participantTiktokInput.value = p.tiktok || '';
+      participantTwibbonInput.value = p.twibbon || '';
+      participantMotivasiInput.value = p.motivasi || '';
+      participantJalurInput.value = p.jalur || '';
+      participantStatusInput.value = p.status || '';
+      window.scrollTo(0, participantForm.offsetTop);
+    } else {
+      alert('Partisipan tidak ditemukan untuk diedit.');
+    }
+  }
+
+  // Event listener for the "Edit Partisipan" button inside the modal
+  document.getElementById('modal-body').addEventListener('click', (e) => {
+    if (e.target.classList.contains('edit-participant-btn')) {
+      const participantId = e.target.dataset.id;
+      const eventId = e.target.dataset.eventId;
+      document.getElementById('participant-detail-modal').style.display = 'none'; // Close modal
+      editParticipant(participantId, eventId);
+    }
+  });
+
+  // Event listener for participant form submission
+  participantForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const participantId = participantIdInput.value;
+    const eventId = participantEventIdInput.value; // Get eventId from hidden input
+
+    if (!participantId || !eventId) {
+      alert('Tidak dapat menyimpan partisipan: ID partisipan atau ID event tidak ditemukan.');
+      return;
+    }
+
+    const updatedParticipantData = {
+      nama: participantNameInput.value,
+      email: participantEmailInput.value,
+      telepon: participantTeleponInput.value,
+      'event-selection': participantEventInput.value,
+      gender: participantGenderInput.value,
+      dob: participantDobInput.value,
+      kota: participantKotaInput.value,
+      provinsi: participantProvinsiInput.value,
+      pekerjaan: participantPekerjaanInput.value,
+      instansi: participantInstansiInput.value,
+      info: participantInfoInput.value,
+      instagram: participantInstagramInput.value,
+      tiktok: participantTiktokInput.value,
+      twibbon: participantTwibbonInput.value,
+      motivasi: participantMotivasiInput.value,
+      jalur: participantJalurInput.value,
+      status: participantStatusInput.value,
+    };
+
+    try {
+      await db.collection('events').doc(eventId).collection('participants').doc(participantId).update(updatedParticipantData);
+      alert('Data partisipan berhasil diperbarui!');
+      // Reload participants for the current event
+      const eventName = document.getElementById('participant-list-title').textContent.replace('Daftar Partisipan untuk: ', '');
+      loadParticipants(eventId, eventName);
+      switchTab('lists-tab'); // Go back to participant list
+    } catch (error) {
+      console.error('Error updating participant:', error);
+      alert('Gagal memperbarui data partisipan: ' + error.message);
+    }
+  });
 
   eventForm.addEventListener('submit', async (e) => {
     e.preventDefault();

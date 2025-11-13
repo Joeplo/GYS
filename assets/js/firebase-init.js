@@ -9,3 +9,4 @@
 
 firebase.initializeApp(firebaseConfig);
  window.db = firebase.firestore();
+ window.storage = firebase.storage();

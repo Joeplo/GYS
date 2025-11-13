@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Formulir Pendaftaran - Yayasan Langkah Emas Indonesia</title>
+  <title>Formulir Pendaftaran -Global Youth Summit</title>
   <link rel="icon" type="image/png" href="assets/lamansia.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -60,7 +60,7 @@
       <h3 class="form-section-heading" style="font-size: 24px; text-align: center; margin-bottom: 24px;">Formulir Pendaftaran</h3>
       <div class="form-section-divider"></div>
 
-      <div class="form-group">
+      <div class="form-group form-group-inline">
         <input type="checkbox" id="terms" name="terms" required>
         <label for="terms">Saya setuju dengan syarat dan ketentuan</label>
       </div>
@@ -133,17 +133,8 @@
           <input type="text" id="tiktok" name="tiktok" disabled>
         </div>
 
-        <h4 class="form-section-heading">Profile & Motivasi</h4>
-        <div class="form-section-divider"></div>
-        <div class="form-group">
-          <label for="twibbon">Link Twibbon *</label>
-          <input type="url" id="twibbon" name="twibbon" placeholder="https://instagram.com/p/..." required disabled>
-        </div>
-        <div class="form-group">
-          <label for="bukti">Upload Bukti Follow & Share *</label>
-          <input type="file" id="bukti" name="bukti" accept="image/*" required disabled>
-          <div class="file-preview" id="bukti-preview"></div>
-        </div>
+       
+       
         <div class="form-group">
           <label for="motivasi">Motivasi Mengikuti Program *</label>
           <textarea id="motivasi" name="motivasi" rows="4" required disabled></textarea>
@@ -155,7 +146,7 @@
 
         <h4 class="form-section-heading">Jalur Pendaftaran</h4>
         <div class="form-section-divider"></div>
-        <div class="form-group">
+        <div class="form-group form-group-inline">
           <input type="radio" id="jalur-eksklusif" name="jalur" value="eksklusif" disabled>
           <label for="jalur-eksklusif">Jalur Ekslusif</label>
           <input type="radio" id="jalur-poster" name="jalur" value="poster" disabled>
@@ -175,7 +166,7 @@
 
         <div id="jalur-poster-content" class="poster-verification-section" style="display: none;">
           <p>Langkah Verifikasi Upload</p>
-          <div class="form-group">
+          <div class="form-group form-group-inline">
             <input type="checkbox" id="ig-feed" name="ig-feed" disabled>
             <label for="ig-feed">Saya sudah posting twibbon di feed instagram.</label>
             <ul>
@@ -184,12 +175,22 @@
               <li>Tag @Globalyouthsummit_id saat posting</li>
             </ul>
           </div>
-          <div class="form-group">
+          <div class="form-group form-group-inline">
             <input type="checkbox" id="ig-story" name="ig-story" disabled>
             <label for="ig-story">Saya sudah upload poster di Instagram Story.</label>
             <ul>
               <li>Tag @Globalyouthsummit_id saat posting</li>
             </ul>
+            <div class="form-section-divider"></div>
+        <div class="form-group">
+          <label for="twibbon">Link Twibbon *</label>
+          <input type="url" id="twibbon" name="twibbon" placeholder="https://instagram.com/p/..." required disabled>
+        </div>
+        <div class="form-group">
+          <label for="bukti">Upload Bukti Follow & Share *</label>
+          <input type="file" id="bukti" name="bukti" accept="image/*" required disabled>
+          <div class="file-preview" id="bukti-preview"></div>
+        </div>
           </div>
           <div class="form-group">
             <button type="submit" class="btn success" disabled>Verifikasi & Lanjutkan</button>
@@ -253,6 +254,7 @@
 
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
   <script src="assets/js/firebase-init.js"></script>
   <script src="assets/js/main.js"></script>
   <script>
@@ -273,6 +275,7 @@
 
       // --- FIREBASE INSTANCE ---
       const db = firebase.firestore();
+      const storage = firebase.storage();
 
       // --- HELPER: Get Event ID from URL ---
       const urlParams = new URLSearchParams(window.location.search);
@@ -465,6 +468,21 @@
           const nameSlug = participantData.nama.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-');
           const uniqueSuffix = Date.now().toString().slice(-6);
           const customDocId = `${nameSlug}-${uniqueSuffix}`;
+
+          // Upload files to Firebase Storage
+          const buktiFile = buktiInput.files[0];
+          if (buktiFile) {
+            const storageRef = storage.ref(`bukti/${customDocId}-${buktiFile.name}`);
+            const snapshot = await storageRef.put(buktiFile);
+            participantData.buktiUrl = await snapshot.ref.getDownloadURL();
+          }
+
+          const buktiPembayaranFile = buktiPembayaranInput.files[0];
+          if (buktiPembayaranFile) {
+            const storageRef = storage.ref(`bukti-pembayaran/${customDocId}-${buktiPembayaranFile.name}`);
+            const snapshot = await storageRef.put(buktiPembayaranFile);
+            participantData.buktiPembayaranUrl = await snapshot.ref.getDownloadURL();
+          }
 
           await db.collection('events').doc(eventId).collection('participants').doc(customDocId).set(participantData);
           

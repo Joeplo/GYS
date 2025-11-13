@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Admin Panel - Yayasan Langkah Emas Indonesia</title>
+  <title>Admin Panel - Global Youth Summit</title>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/lamansia.png">
@@ -110,6 +110,7 @@
                 <th>Kota</th>
                 <th>Jalur</th>
                 <th>Status</th>
+                <th>Bukti</th>
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -117,6 +118,17 @@
               <!-- Data partisipan akan dimuat di sini -->
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- Participant Detail Modal -->
+      <div id="participant-detail-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <span class="close-btn">&times;</span>
+          <h2>Detail Partisipan</h2>
+          <div id="modal-body">
+            <!-- Participant details will be loaded here -->
+          </div>
         </div>
       </div>
 
@@ -167,6 +179,7 @@
           <h2>Manajemen Partisipan</h2>
           <form id="participant-form">
             <input type="hidden" id="participant-id" />
+            <input type="hidden" id="participant-event-id" />
             <input type="text" id="participant-name" placeholder="Nama Partisipan" required />
             <input type="email" id="participant-email" placeholder="Email Partisipan" required />
             <input type="tel" id="participant-telepon" placeholder="Nomor WhatsApp" />
@@ -181,6 +194,12 @@
             <input type="text" id="participant-provinsi" placeholder="Provinsi" />
             <input type="text" id="participant-pekerjaan" placeholder="Pekerjaan" />
             <input type="text" id="participant-instansi" placeholder="Asal Instansi" />
+            <input type="text" id="participant-info" placeholder="Info Didapat Dari" />
+            <input type="text" id="participant-instagram" placeholder="Username Instagram" />
+            <input type="text" id="participant-tiktok" placeholder="Username TikTok" />
+            <input type="url" id="participant-twibbon" placeholder="Link Twibbon" />
+            <textarea id="participant-motivasi" placeholder="Motivasi Mengikuti Program" rows="4"></textarea>
+            <input type="text" id="participant-jalur" placeholder="Jalur Pendaftaran" />
             <input type="text" id="participant-status" placeholder="Status Pendaftaran" />
             <button type="submit">Simpan Partisipan</button>
           </form>
@@ -236,6 +255,7 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
   <script src="assets/js/firebase-init.js"></script>
   <script src="assets/js/admin.js"></script>
 </body>
